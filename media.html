@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Library — LightCraft OS</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+
+  <!-- Media upload zone -->
+  <div class="upload-zone" id="media-upload-zone" style="margin-bottom: var(--space-lg);">
+    <div class="upload-zone-icon">⌺</div>
+    <h4>Drag visual assets here or click to browse</h4>
+    <p style="font-size: 11px; opacity:0.6; margin-top: 0.25rem;">Images, layouts (PNG, JPG, SVG, WebP) up to 12MB</p>
+    <input type="file" id="media-file-input" style="display: none;" multiple>
+  </div>
+
+  <h3 style="margin-bottom: var(--space-md);">Visual Artifacts Grid</h3>
+  
+  <!-- Media cards grid -->
+  <div class="media-grid" id="media-library-grid">
+    <!-- Skeletons -->
+    <div class="skeleton skeleton-card" style="aspect-ratio:1;"></div>
+    <div class="skeleton skeleton-card" style="aspect-ratio:1;"></div>
+  </div>
+
+  <script type="module">
+    import { checkAuthAndInjectLayout } from './layout.js';
+    import { fetchSection, insertRecord, deleteRecord } from '../js/supabase.js';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Inject layout frame
+      checkAuthAndInjectLayout('Media Library');
+
+      const grid = document.getElementById('media-library-grid');
+      const uploadZone = document.getElementById('media-upload-zone');
+      const fileInput = document.getElementById('media-file-input');
+
+      const loadMedia = async () => {
+        const media = await fetchSection('media_library');
+        grid.innerHTML = media.map(item => `
+          <div class="media-item">
+            <img src="${item.file_url}" alt="${item.filename}">
+            <div class="media-item-actions">
+              <a href="${item.file_url}" download="${item.filename}" class="btn btn-secondary btn-sm" style="flex:1; text-align:center; padding: 2px 4px; font-size:10px; cursor:none;">Get</a>
+              <button class="btn btn-ghost btn-sm btn-del-media" data-id="${item.id}" style="color:var(--lc-blush); padding: 2px 4px; font-size:10px; cursor:none;">Del</button>
+            </div>
+          </div>
+        `).join('');
+
+        // Bind delete action
+        grid.querySelectorAll('.btn-del-media').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (confirm('Delete media file permanently?')) {
+              await deleteRecord('media_library', btn.getAttribute('data-id'));
+              loadMedia();
+            }
+          });
+        });
+      };
+
+      // Drag and drop events
+      if (uploadZone && fileInput) {
+        uploadZone.addEventListener('click', () => fileInput.click());
+
+        uploadZone.addEventListener('dragenter', (e) => {
+          e.preventDefault();
+          uploadZone.classList.add('dragover');
+        });
+
+        uploadZone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          uploadZone.classList.add('dragover');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+          uploadZone.classList.remove('dragover');
+        });
+
+        uploadZone.addEventListener('drop', async (e) => {
+          e.preventDefault();
+          uploadZone.classList.remove('dragover');
+          if (e.dataTransfer.files.length > 0) {
+            await uploadFiles(e.dataTransfer.files);
+          }
+        });
+
+        fileInput.addEventListener('change', async () => {
+          if (fileInput.files.length > 0) {
+            await uploadFiles(fileInput.files);
+          }
+        });
+      }
+
+      const uploadFiles = async (files) => {
+        const promises = Array.from(files).map(async file => {
+          // Emulate storage upload
+          const record = {
+            filename: file.name,
+            file_url: URL.createObjectURL(file), // Local blob for demonstration
+            file_type: 'image',
+            mime_type: file.type,
+            file_size: file.size,
+            folder: 'general'
+          };
+          return insertRecord('media_library', record);
+        });
+
+        await Promise.all(promises);
+        loadMedia();
+      };
+
+      // Initial load
+      loadMedia();
+    });
+  </script>
+</body>
+</html>

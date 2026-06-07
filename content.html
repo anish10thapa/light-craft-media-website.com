@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS Management — LightCraft OS</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <style>
+    .cms-tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(107,63,160,0.06);
+      margin-bottom: var(--space-md);
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+    .cms-tab-btn {
+      background: none;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-size: var(--text-sm);
+      cursor: pointer;
+      color: var(--lc-ink-muted);
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+    }
+    .cms-tab-btn.active {
+      background: rgba(201,168,224,0.12);
+      color: var(--lc-plum);
+      font-weight: 500;
+    }
+    .cms-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .cms-panel.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CMS Tabs navigation -->
+  <div class="cms-tabs" id="cms-tabs-nav">
+    <button class="cms-tab-btn active" data-target="panel-settings">Pages & Texts</button>
+    <button class="cms-tab-btn" data-target="panel-ceo">CEO Spotlight</button>
+    <button class="cms-tab-btn" data-target="panel-team">Team Collective</button>
+    <button class="cms-tab-btn" data-target="panel-services">Services</button>
+    <button class="cms-tab-btn" data-target="panel-portfolio">Portfolio Commissions</button>
+    <button class="cms-tab-btn" data-target="panel-packages">Packages</button>
+    <button class="cms-tab-btn" data-target="panel-testimonials">Testimonials</button>
+  </div>
+
+  <!-- PANELS -->
+
+  <!-- 1. Site Settings Panel -->
+  <div class="cms-panel active" id="panel-settings">
+    <form id="form-site-settings" class="card" style="padding: var(--space-lg); border-color: rgba(107,63,160,0.06);">
+      <h3 style="margin-bottom: var(--space-md);">Website Text Manager</h3>
+      <div id="settings-form-fields">
+        <!-- Rendered dynamically -->
+      </div>
+      <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Save All Texts →</button>
+    </form>
+  </div>
+
+  <!-- 2. CEO Spotlight Panel -->
+  <div class="cms-panel" id="panel-ceo">
+    <form id="form-ceo" class="card" style="padding: var(--space-lg); border-color: rgba(107,63,160,0.06);">
+      <h3 style="margin-bottom: var(--space-md);">Founder & Director Bio</h3>
+      <div class="split split-50-50">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" id="ceo-name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Title / Role</label>
+          <input type="text" class="form-input" id="ceo-title" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Avatar Photo</label>
+        <div class="upload-zone" id="ceo-upload-zone" style="cursor: pointer; padding: 1.5rem; border: 1px dashed rgba(107,63,160,0.3); border-radius: var(--radius-sm); text-align: center; background: rgba(0,0,0,0.02);">
+          <div style="font-size: 1.5rem; color: var(--lc-plum); margin-bottom: 0.5rem;">⎗</div>
+          <h4 style="font-size: var(--text-sm);">Drag image here or click to browse</h4>
+          <input type="file" id="ceo-file-input" accept="image/*" style="display: none;">
+        </div>
+        <input type="text" class="form-input" id="ceo-image" style="margin-top: 0.5rem;" placeholder="Or paste image URL...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Vision Statement</label>
+        <textarea class="form-input" id="ceo-vision" rows="2"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Bio Details Paragraph 1</label>
+        <textarea class="form-input" id="ceo-bio-1" rows="3" required></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Bio Details Paragraph 2</label>
+        <textarea class="form-input" id="ceo-bio-2" rows="3"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Save Founder Profile →</button>
+    </form>
+  </div>
+
+  <!-- 3. Team Collective Panel -->
+  <div class="cms-panel" id="panel-team">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+      <h3>Team Members Database</h3>
+      <button class="btn btn-primary btn-sm" id="btn-add-team-member" style="cursor: pointer;">+ Add Member</button>
+    </div>
+    
+    <div class="card" style="padding: var(--space-md); border-color: rgba(107,63,160,0.04);">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Photo</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Display Order</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="cms-team-table-body">
+          <!-- Filled dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 4. Services Panel -->
+  <div class="cms-panel" id="panel-services">
+    <h3>Core Capabilities</h3>
+    <div class="card" style="padding: var(--space-md); border-color: rgba(107,63,160,0.04); margin-top: 1rem;">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Tagline</th>
+            <th>Active status</th>
+            <th>Display Order</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="cms-services-table-body">
+          <!-- Filled dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 5. Portfolio Panel -->
+  <div class="cms-panel" id="panel-portfolio">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+      <h3>Portfolio commissions showcase</h3>
+      <button class="btn btn-primary btn-sm" id="btn-add-project" style="cursor: pointer;">+ Add Project</button>
+    </div>
+    <div class="card" style="padding: var(--space-md); border-color: rgba(107,63,160,0.04);">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Thumbnail</th>
+            <th>Project Title</th>
+            <th>Client name</th>
+            <th>Category Tag</th>
+            <th>Featured</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="cms-portfolio-table-body">
+          <!-- Filled dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 6. Packages Panel -->
+  <div class="cms-panel" id="panel-packages">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+      <h3>Service Packages Database</h3>
+      <button class="btn btn-primary btn-sm" id="btn-add-package" style="cursor: pointer;">+ Add Package</button>
+    </div>
+    <div class="card" style="padding: var(--space-md); border-color: rgba(107,63,160,0.04);">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Tagline</th>
+            <th>Price</th>
+            <th>Recommended</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="cms-packages-table-body">
+          <!-- Filled dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 7. Testimonials Panel -->
+  <div class="cms-panel" id="panel-testimonials">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+      <h3>Client Testimonials</h3>
+      <button class="btn btn-primary btn-sm" id="btn-add-testimonial" style="cursor: pointer;">+ Add Testimonial</button>
+    </div>
+    <div class="card" style="padding: var(--space-md); border-color: rgba(107,63,160,0.04);">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Photo</th>
+            <th>Client</th>
+            <th>Company</th>
+            <th>Rating</th>
+            <th>Featured</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="cms-testimonials-table-body">
+          <!-- Filled dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Edit/Add Modal overlays -->
+  <div class="modal-overlay" id="cms-member-modal-overlay">
+    <div class="modal" id="cms-member-modal">
+      <!-- ... existing modal ... -->
+      <button class="btn-ghost" id="close-member-modal" style="position: absolute; top: 1rem; right: 1rem; cursor: pointer;">✕ Close</button>
+      <h3 id="member-modal-title">Add Team Member</h3>
+      <form id="form-team-member" style="margin-top: 1.5rem;">
+        <input type="hidden" id="member-id">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-input" id="member-name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Role</label>
+          <input type="text" class="form-input" id="member-role" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Avatar Image</label>
+          <div class="upload-zone" id="member-upload-zone" style="cursor: pointer; padding: 1.5rem; border: 1px dashed rgba(107,63,160,0.3); border-radius: var(--radius-sm); text-align: center; background: rgba(0,0,0,0.02);">
+            <div style="font-size: 1.5rem; color: var(--lc-plum); margin-bottom: 0.5rem;">⎗</div>
+            <h4 style="font-size: var(--text-sm);">Drag image here or click to browse</h4>
+            <input type="file" id="member-file-input" accept="image/*" style="display: none;">
+          </div>
+          <input type="text" class="form-input" id="member-image" style="margin-top: 0.5rem;" required placeholder="Or paste image URL...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Bio Description</label>
+          <textarea class="form-input" id="member-bio" rows="3"></textarea>
+        </div>
+        <div class="split split-50-50">
+          <div class="form-group">
+            <label class="form-label">Display Order</label>
+            <input type="number" class="form-input" id="member-order" value="0">
+          </div>
+          <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 2rem;">
+            <input type="checkbox" id="member-featured" style="width: 20px; height: 20px; accent-color: var(--lc-plum);">
+            <label class="form-label" style="margin: 0;">Mark as Featured</label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 1rem;">Save Member Profile</button>
+      </form>
+    </div>
+
+    <!-- PORTFOLIO MODAL -->
+    <div class="modal" id="cms-portfolio-modal" style="display: none;">
+      <button class="btn-ghost" id="close-portfolio-modal" style="position: absolute; top: 1rem; right: 1rem; cursor: pointer;">✕ Close</button>
+      <h3 id="portfolio-modal-title">Add Portfolio Project</h3>
+      <form id="form-portfolio-project" style="margin-top: 1.5rem;">
+        <input type="hidden" id="project-id">
+        <div class="form-group">
+          <label class="form-label">Project Title</label>
+          <input type="text" class="form-input" id="project-title" required>
+        </div>
+        <div class="split split-50-50">
+          <div class="form-group">
+            <label class="form-label">Client Name</label>
+            <input type="text" class="form-input" id="project-client" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category Tag</label>
+            <input type="text" class="form-input" id="project-tag" required placeholder="Luxury Branding">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Project Thumbnail</label>
+          <div class="upload-zone" id="portfolio-upload-zone" style="cursor: pointer; padding: 1.5rem; border: 1px dashed rgba(107,63,160,0.3); border-radius: var(--radius-sm); text-align: center; background: rgba(0,0,0,0.02);">
+            <div style="font-size: 1.5rem; color: var(--lc-plum); margin-bottom: 0.5rem;">⎗</div>
+            <h4 style="font-size: var(--text-sm);">Drag image here or click to browse</h4>
+            <input type="file" id="portfolio-file-input" accept="image/*" style="display: none;">
+          </div>
+          <input type="text" class="form-input" id="project-thumbnail" style="margin-top: 0.5rem;" required placeholder="Or paste image URL...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Video URL (Optional)</label>
+          <input type="text" class="form-input" id="project-video" placeholder="Direct MP4/WebM URL for cinematic header">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Live Site Link (Optional)</label>
+          <input type="text" class="form-input" id="project-link" placeholder="https://...">
+        </div>
+        <div class="split split-50-50">
+          <div class="form-group">
+            <label class="form-label">Display Order</label>
+            <input type="number" class="form-input" id="project-order" value="0">
+          </div>
+          <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 2rem;">
+            <input type="checkbox" id="project-featured" style="width: 20px; height: 20px; accent-color: var(--lc-plum);">
+            <label class="form-label" style="margin: 0;">Featured on Homepage</label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 1rem;">Save Project</button>
+      </form>
+    </div>
+
+    <!-- SERVICES MODAL -->
+    <div class="modal" id="cms-services-modal" style="display: none;">
+      <button class="btn-ghost" id="close-services-modal" style="position: absolute; top: 1rem; right: 1rem; cursor: pointer;">✕ Close</button>
+      <h3 id="services-modal-title">Edit Service</h3>
+      <form id="form-service" style="margin-top: 1.5rem;">
+        <input type="hidden" id="service-id">
+        <div class="form-group">
+          <label class="form-label">Service Name</label>
+          <input type="text" class="form-input" id="service-name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Slug (URL)</label>
+          <input type="text" class="form-input" id="service-slug" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tagline</label>
+          <input type="text" class="form-input" id="service-tagline">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Short Description</label>
+          <textarea class="form-input" id="service-description" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Long Description</label>
+          <textarea class="form-input" id="service-long-description" rows="4"></textarea>
+        </div>
+        <div class="split split-50-50">
+          <div class="form-group">
+            <label class="form-label">Display Order</label>
+            <input type="number" class="form-input" id="service-order" value="0">
+          </div>
+          <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 2rem;">
+            <input type="checkbox" id="service-active" style="width: 20px; height: 20px; accent-color: var(--lc-plum);">
+            <label class="form-label" style="margin: 0;">Is Active</label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 1rem;">Save Service</button>
+      </form>
+    </div>
+
+    <!-- PACKAGES MODAL -->
+    <div class="modal" id="cms-packages-modal" style="display: none;">
+      <button class="btn-ghost" id="close-packages-modal" style="position: absolute; top: 1rem; right: 1rem; cursor: pointer;">✕ Close</button>
+      <h3 id="packages-modal-title">Add/Edit Package</h3>
+      <form id="form-package" style="margin-top: 1.5rem;">
+        <input type="hidden" id="package-id">
+        <div class="form-group">
+          <label class="form-label">Package Name</label>
+          <input type="text" class="form-input" id="package-name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Slug</label>
+          <input type="text" class="form-input" id="package-slug" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tagline</label>
+          <input type="text" class="form-input" id="package-tagline">
+        </div>
+        <div class="split split-50-50">
+          <div class="form-group">
+            <label class="form-label">Price</label>
+            <input type="number" class="form-input" id="package-price" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Price Period</label>
+            <input type="text" class="form-input" id="package-period" value="project">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Timeline</label>
+          <input type="text" class="form-input" id="package-timeline">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Expected Outcome</label>
+          <textarea class="form-input" id="package-outcome" rows="2"></textarea>
+        </div>
+        <div class="split split-50-50">
+          <div class="form-group">
+            <label class="form-label">Display Order</label>
+            <input type="number" class="form-input" id="package-order" value="0">
+          </div>
+          <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 2rem;">
+            <input type="checkbox" id="package-recommended" style="width: 20px; height: 20px; accent-color: var(--lc-plum);">
+            <label class="form-label" style="margin: 0;">Recommended</label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 1rem;">Save Package</button>
+      </form>
+    </div>
+
+    <!-- TESTIMONIALS MODAL -->
+    <div class="modal" id="cms-testimonials-modal" style="display: none;">
+      <button class="btn-ghost" id="close-testimonials-modal" style="position: absolute; top: 1rem; right: 1rem; cursor: pointer;">✕ Close</button>
+      <h3 id="testimonials-modal-title">Add/Edit Testimonial</h3>
+      <form id="form-testimonial" style="margin-top: 1.5rem;">
+        <input type="hidden" id="testimonial-id">
+        <div class="split split-50-50">
+          <div class="form-group">
+            <label class="form-label">Client Name</label>
+            <input type="text" class="form-input" id="testimonial-name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company</label>
+            <input type="text" class="form-input" id="testimonial-company">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Role</label>
+          <input type="text" class="form-input" id="testimonial-role">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Client Photo</label>
+          <input type="text" class="form-input" id="testimonial-photo" placeholder="Image URL...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Review Content</label>
+          <textarea class="form-input" id="testimonial-content" rows="4" required></textarea>
+        </div>
+        <div class="split split-50-50">
+          <div class="form-group">
+            <label class="form-label">Rating (1-5)</label>
+            <input type="number" class="form-input" id="testimonial-rating" value="5" min="1" max="5">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Result Metric</label>
+            <input type="text" class="form-input" id="testimonial-metric" placeholder="+300%">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Result Label</label>
+          <input type="text" class="form-input" id="testimonial-label" placeholder="Form Conversion">
+        </div>
+        <div class="split split-50-50">
+          <div class="form-group">
+            <label class="form-label">Display Order</label>
+            <input type="number" class="form-input" id="testimonial-order" value="0">
+          </div>
+          <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 2rem;">
+            <input type="checkbox" id="testimonial-featured" style="width: 20px; height: 20px; accent-color: var(--lc-plum);">
+            <label class="form-label" style="margin: 0;">Featured</label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 1rem;">Save Testimonial</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { checkAuthAndInjectLayout } from './layout.js';
+    import { fetchSection, insertRecord, updateRecord, deleteRecord } from '../js/supabase.js';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 1. Inject layout frame
+      checkAuthAndInjectLayout('CMS Management');
+
+      // 2. Tab switching logic
+      const nav = document.getElementById('cms-tabs-nav');
+      nav.addEventListener('click', (e) => {
+        const btn = e.target.closest('.cms-tab-btn');
+        if (!btn) return;
+
+        nav.querySelectorAll('.cms-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('.cms-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(btn.getAttribute('data-target')).classList.add('active');
+      });
+
+      // ── DRAG AND DROP UPLOAD HANDLER ──
+      function setupUploadZone(zoneId, inputId, targetFieldId) {
+        const zone = document.getElementById(zoneId);
+        const input = document.getElementById(inputId);
+        const target = document.getElementById(targetFieldId);
+        
+        if (!zone || !input || !target) return;
+
+        zone.addEventListener('click', () => input.click());
+
+        zone.addEventListener('dragenter', (e) => {
+          e.preventDefault();
+          zone.style.background = 'rgba(201,168,224,0.1)';
+        });
+
+        zone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          zone.style.background = 'rgba(201,168,224,0.1)';
+        });
+
+        zone.addEventListener('dragleave', () => {
+          zone.style.background = 'rgba(0,0,0,0.02)';
+        });
+
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.style.background = 'rgba(0,0,0,0.02)';
+          if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            handleFileUpload(e.dataTransfer.files[0], target, zone);
+          }
+        });
+
+        input.addEventListener('change', () => {
+          if (input.files && input.files.length > 0) {
+            handleFileUpload(input.files[0], target, zone);
+          }
+        });
+      }
+
+      function handleFileUpload(file, targetInput, zone) {
+        const origText = zone.querySelector('h4').innerText;
+        zone.querySelector('h4').innerText = 'Uploading...';
+        
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          setTimeout(() => {
+            targetInput.value = e.target.result; // Base64 data URL
+            zone.querySelector('h4').innerText = '✓ Uploaded: ' + file.name;
+            setTimeout(() => {
+              zone.querySelector('h4').innerText = origText;
+            }, 3000);
+          }, 800);
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Portfolio Modal Logic
+      const btnAddProject = document.getElementById('btn-add-project');
+      const closePortfolioBtn = document.getElementById('close-portfolio-modal');
+      const portfolioModal = document.getElementById('cms-portfolio-modal');
+      const memberModal = document.getElementById('cms-member-modal');
+
+      const openPortfolioModal = (project = null) => {
+        memberModal.style.display = 'none';
+        portfolioModal.style.display = 'block';
+        
+        const title = document.getElementById('portfolio-modal-title');
+        const idInput = document.getElementById('project-id');
+        const titleInput = document.getElementById('project-title');
+        const clientInput = document.getElementById('project-client');
+        const tagInput = document.getElementById('project-tag');
+        const thumbInput = document.getElementById('project-thumbnail');
+        const videoInput = document.getElementById('project-video');
+        const linkInput = document.getElementById('project-link');
+        const orderInput = document.getElementById('project-order');
+        const featInput = document.getElementById('project-featured');
+
+        if (project) {
+          title.innerText = 'Edit Portfolio Project';
+          idInput.value = project.id;
+          titleInput.value = project.title;
+          clientInput.value = project.client_name;
+          tagInput.value = project.category_tag;
+          thumbInput.value = project.thumbnail_url;
+          videoInput.value = project.video_url || '';
+          linkInput.value = project.live_url || '';
+          orderInput.value = project.display_order || 0;
+          featInput.checked = project.is_featured || false;
+        } else {
+          title.innerText = 'Add Portfolio Project';
+          document.getElementById('form-portfolio-project').reset();
+          idInput.value = '';
+          orderInput.value = '0';
+        }
+        memberModalOverlay.classList.add('active');
+      };
+
+      if (btnAddProject) {
+        btnAddProject.addEventListener('click', () => openPortfolioModal());
+      }
+      if (closePortfolioBtn) {
+        closePortfolioBtn.addEventListener('click', () => {
+          memberModalOverlay.classList.remove('active');
+          setTimeout(() => {
+            portfolioModal.style.display = 'none';
+            memberModal.style.display = 'block';
+          }, 300);
+        });
+      }
+
+      document.getElementById('form-portfolio-project').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('project-id').value;
+        const record = {
+          title: document.getElementById('project-title').value,
+          client_name: document.getElementById('project-client').value,
+          category_tag: document.getElementById('project-tag').value,
+          thumbnail_url: document.getElementById('project-thumbnail').value,
+          video_url: document.getElementById('project-video').value,
+          live_url: document.getElementById('project-link').value,
+          display_order: parseInt(document.getElementById('project-order').value),
+          is_featured: document.getElementById('project-featured').checked
+        };
+
+        if (id) {
+          await updateRecord('portfolio_projects', id, record);
+        } else {
+          await insertRecord('portfolio_projects', record);
+        }
+
+        memberModalOverlay.classList.remove('active');
+        setTimeout(() => {
+          portfolioModal.style.display = 'none';
+          memberModal.style.display = 'block';
+        }, 300);
+        loadPortfolio();
+      });
+
+
+      // Initialize Upload Zones
+      setupUploadZone('ceo-upload-zone', 'ceo-file-input', 'ceo-image');
+      setupUploadZone('member-upload-zone', 'member-file-input', 'member-image');
+      setupUploadZone('portfolio-upload-zone', 'portfolio-file-input', 'project-thumbnail');
+
+      // ── DATA SYSTEMS ──
+      
+      // A. Global Settings
+      const formSettings = document.getElementById('form-site-settings');
+      const settingsFields = document.getElementById('settings-form-fields');
+      let settingsList = [];
+
+      async function loadSettings() {
+        settingsList = await fetchSection('site_settings');
+        
+        // Group by prefix
+        const groups = {
+          'global_': { title: '🌍 Global & Contact Info', items: [] },
+          'footer_': { title: '🌍 Footer Settings', items: [] },
+          'home_hero_': { title: '🏠 Home: Hero Section', items: [] },
+          'home_trust_': { title: '🏠 Home: Trust & Stats', items: [] },
+          'home_services_': { title: '🏠 Home: Services Teaser', items: [] },
+          'home_ceo_': { title: '🏠 Home: CEO Section', items: [] },
+          'home_team_': { title: '🏠 Home: Team Teaser', items: [] },
+          'home_portfolio_': { title: '🏠 Home: Portfolio Showcase', items: [] },
+          'home_packages_': { title: '🏠 Home: Packages Preview', items: [] },
+          'home_cta_': { title: '🏠 Home: Final Call to Action', items: [] },
+          'other': { title: '⚙️ Other Existing Settings', items: [] }
+        };
+
+        settingsList.forEach(s => {
+           let placed = false;
+           for(const prefix in groups) {
+             if(prefix !== 'other' && s.key.startsWith(prefix)) {
+               groups[prefix].items.push(s);
+               placed = true;
+               break;
+             }
+           }
+           if(!placed) groups['other'].items.push(s);
+        });
+
+        let html = '';
+        for(const prefix in groups) {
+           if(groups[prefix].items.length > 0) {
+              html += `<div style="margin-bottom: 2rem; padding: 1.5rem; background: rgba(0,0,0,0.02); border-radius: 8px; border: 1px solid rgba(107,63,160,0.05);">
+                 <h4 style="margin-bottom: 1.5rem; color: var(--lc-plum); border-bottom: 1px solid rgba(107,63,160,0.1); padding-bottom: 0.5rem; font-size: 1.1rem;">${groups[prefix].title}</h4>`;
+              groups[prefix].items.forEach(s => {
+                 html += `
+                  <div class="form-group">
+                    <label class="form-label">${s.label || s.key}</label>
+                    <input type="text" class="form-input setting-field-input" data-key="${s.key}" value="${s.value.replace(/"/g, '&quot;')}">
+                  </div>
+                 `;
+              });
+              html += `</div>`;
+           }
+        }
+
+        settingsFields.innerHTML = html;
+      };
+
+      formSettings.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const inputs = formSettings.querySelectorAll('.setting-field-input');
+        const btn = formSettings.querySelector('button[type="submit"]');
+        btn.innerText = 'Saving...';
+        try {
+          const promises = Array.from(inputs).map(async input => {
+            const key = input.getAttribute('data-key');
+            const value = input.value;
+            // Use the key as the identifier since site_settings has no id
+            return updateRecord('site_settings', key, { value });
+          });
+          await Promise.all(promises);
+          btn.innerText = 'Save All Texts →';
+          alert('Website texts updated successfully.');
+          loadSettings();
+        } catch(err) {
+          btn.innerText = 'Save All Texts →';
+          alert('Error saving: ' + err.message);
+        }
+      });
+
+      // B. CEO details
+      const formCeo = document.getElementById('form-ceo');
+      let ceoRecord = null;
+
+      async function loadCeo() {
+        const ceoList = await fetchSection('ceo');
+        ceoRecord = ceoList[0];
+        if (ceoRecord) {
+          document.getElementById('ceo-name').value = ceoRecord.name;
+          document.getElementById('ceo-title').value = ceoRecord.title;
+          document.getElementById('ceo-image').value = ceoRecord.image_url;
+          document.getElementById('ceo-vision').value = ceoRecord.vision_statement;
+          document.getElementById('ceo-bio-1').value = ceoRecord.bio_paragraph_1;
+          document.getElementById('ceo-bio-2').value = ceoRecord.bio_paragraph_2;
+        }
+      };
+
+      formCeo.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const updates = {
+          name: document.getElementById('ceo-name').value,
+          title: document.getElementById('ceo-title').value,
+          image_url: document.getElementById('ceo-image').value,
+          vision_statement: document.getElementById('ceo-vision').value,
+          bio_paragraph_1: document.getElementById('ceo-bio-1').value,
+          bio_paragraph_2: document.getElementById('ceo-bio-2').value
+        };
+        if (ceoRecord) {
+          await updateRecord('ceo', ceoRecord.id, updates);
+        } else {
+          await insertRecord('ceo', updates);
+        }
+        alert('Founder spotlight metrics updated.');
+        loadCeo();
+      });
+
+      // C. Team collective database
+      const memberModalOverlay = document.getElementById('cms-member-modal-overlay');
+      const teamTableBody = document.getElementById('cms-team-table-body');
+      let teamList = [];
+
+      async function loadTeam() {
+        teamList = await fetchSection('team_members');
+        teamList.sort((a,b) => a.display_order - b.display_order);
+
+        teamTableBody.innerHTML = teamList.map(t => `
+          <tr>
+            <td><img src="${t.image_url}" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;"></td>
+            <td>${t.name}</td>
+            <td>${t.role}</td>
+            <td>${t.display_order}</td>
+            <td>
+              <button class="btn btn-secondary btn-sm btn-edit-member" data-id="${t.id}" style="cursor:pointer;">Edit</button>
+              <button class="btn btn-ghost btn-sm btn-del-member" data-id="${t.id}" style="color:var(--lc-blush); cursor:pointer;">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+
+        // Bind Actions
+        teamTableBody.querySelectorAll('.btn-edit-member').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const member = teamList.find(t => t.id === id);
+            if (member) openMemberModal(member);
+          });
+        });
+
+        teamTableBody.querySelectorAll('.btn-del-member').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (confirm('Delete member profile?')) {
+              await deleteRecord('team_members', btn.getAttribute('data-id'));
+              loadTeam();
+            }
+          });
+        });
+      };
+
+      const openMemberModal = (member = null) => {
+        const title = document.getElementById('member-modal-title');
+        const idInput = document.getElementById('member-id');
+        const nameInput = document.getElementById('member-name');
+        const roleInput = document.getElementById('member-role');
+        const imgInput = document.getElementById('member-image');
+        const bioInput = document.getElementById('member-bio');
+        const orderInput = document.getElementById('member-order');
+        const featInput = document.getElementById('member-featured');
+
+        if (member) {
+          title.innerText = 'Edit Team Member';
+          idInput.value = member.id;
+          nameInput.value = member.name;
+          roleInput.value = member.role;
+          imgInput.value = member.image_url;
+          bioInput.value = member.bio || '';
+          orderInput.value = member.display_order;
+          featInput.checked = member.is_featured;
+        } else {
+          title.innerText = 'Add Team Member';
+          idInput.value = '';
+          nameInput.value = '';
+          roleInput.value = '';
+          imgInput.value = '';
+          bioInput.value = '';
+          orderInput.value = '0';
+          featInput.checked = false;
+        }
+        memberModalOverlay.classList.add('active');
+      };
+
+      document.getElementById('btn-add-team-member').addEventListener('click', () => openMemberModal());
+      document.getElementById('close-member-modal').addEventListener('click', () => memberModalOverlay.classList.remove('active'));
+      
+      document.getElementById('form-team-member').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('member-id').value;
+        const record = {
+          name: document.getElementById('member-name').value,
+          role: document.getElementById('member-role').value,
+          image_url: document.getElementById('member-image').value,
+          bio: document.getElementById('member-bio').value,
+          display_order: parseInt(document.getElementById('member-order').value),
+          is_featured: document.getElementById('member-featured').checked,
+          is_active: true
+        };
+
+        if (id) {
+          await updateRecord('team_members', id, record);
+        } else {
+          await insertRecord('team_members', record);
+        }
+
+        memberModalOverlay.classList.remove('active');
+        loadTeam();
+      });
+
+      // D. Services database Table
+      const servicesTableBody = document.getElementById('cms-services-table-body');
+      let servicesList = [];
+      async function loadServices() {
+        servicesList = await fetchSection('services');
+        servicesList.sort((a,b) => a.display_order - b.display_order);
+
+        servicesTableBody.innerHTML = servicesList.map(s => `
+          <tr>
+            <td><strong>${s.name}</strong></td>
+            <td>${s.tagline}</td>
+            <td>
+              <input type="checkbox" class="cb-service-active" data-id="${s.id}" ${s.is_active ? 'checked' : ''} style="width: 18px; height: 18px; accent-color: var(--lc-plum);">
+            </td>
+            <td>${s.display_order}</td>
+            <td>
+              <button class="btn btn-secondary btn-sm btn-edit-service" data-id="${s.id}" style="cursor:pointer;">Edit</button>
+              <a href="../service-detail.html?service=${s.slug}" target="_blank" class="btn btn-ghost btn-sm" style="cursor:pointer;">Preview</a>
+            </td>
+          </tr>
+        `).join('');
+
+        servicesTableBody.querySelectorAll('.cb-service-active').forEach(cb => {
+          cb.addEventListener('change', async () => {
+            const id = cb.getAttribute('data-id');
+            await updateRecord('services', id, { is_active: cb.checked });
+            loadServices();
+          });
+        });
+
+        servicesTableBody.querySelectorAll('.btn-edit-service').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const service = servicesList.find(s => s.id === id);
+            if (service) openServicesModal(service);
+          });
+        });
+      };
+
+      const servicesModal = document.getElementById('cms-services-modal');
+      const closeServicesBtn = document.getElementById('close-services-modal');
+      
+      const openServicesModal = (service) => {
+        memberModal.style.display = 'none';
+        portfolioModal.style.display = 'none';
+        servicesModal.style.display = 'block';
+        
+        document.getElementById('service-id').value = service.id;
+        document.getElementById('service-name').value = service.name;
+        document.getElementById('service-slug').value = service.slug || '';
+        document.getElementById('service-tagline').value = service.tagline || '';
+        document.getElementById('service-description').value = service.description || '';
+        document.getElementById('service-long-description').value = service.long_description || '';
+        document.getElementById('service-order').value = service.display_order || 0;
+        document.getElementById('service-active').checked = service.is_active !== false;
+        
+        memberModalOverlay.classList.add('active');
+      };
+
+      if (closeServicesBtn) {
+        closeServicesBtn.addEventListener('click', () => {
+          memberModalOverlay.classList.remove('active');
+          setTimeout(() => {
+            servicesModal.style.display = 'none';
+            memberModal.style.display = 'block';
+          }, 300);
+        });
+      }
+
+      document.getElementById('form-service').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('service-id').value;
+        const updates = {
+          name: document.getElementById('service-name').value,
+          slug: document.getElementById('service-slug').value,
+          tagline: document.getElementById('service-tagline').value,
+          description: document.getElementById('service-description').value,
+          long_description: document.getElementById('service-long-description').value,
+          display_order: parseInt(document.getElementById('service-order').value),
+          is_active: document.getElementById('service-active').checked
+        };
+        await updateRecord('services', id, updates);
+        
+        memberModalOverlay.classList.remove('active');
+        setTimeout(() => {
+          servicesModal.style.display = 'none';
+          memberModal.style.display = 'block';
+        }, 300);
+        loadServices();
+      });
+
+      // E. Portfolio Table
+      const portfolioTableBody = document.getElementById('cms-portfolio-table-body');
+      let portfolioList = [];
+      async function loadPortfolio() {
+        portfolioList = await fetchSection('portfolio_projects');
+        portfolioList.sort((a,b) => a.display_order - b.display_order);
+
+        portfolioTableBody.innerHTML = portfolioList.map(p => `
+          <tr>
+            <td><img src="${p.thumbnail_url}" style="width: 40px; aspect-ratio:4/3; border-radius: var(--radius-sm); object-fit: cover;"></td>
+            <td><strong>${p.title}</strong></td>
+            <td>${p.client_name}</td>
+            <td><span class="chip">${p.category_tag}</span></td>
+            <td>
+              <input type="checkbox" class="cb-project-featured" data-id="${p.id}" ${p.is_featured ? 'checked' : ''} style="width: 18px; height: 18px; accent-color: var(--lc-plum);">
+            </td>
+            <td>
+              <button class="btn btn-secondary btn-sm btn-edit-project" data-id="${p.id}" style="cursor:pointer;">Edit</button>
+              <button class="btn btn-ghost btn-sm btn-del-project" data-id="${p.id}" style="color:var(--lc-blush); cursor:pointer;">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+
+        portfolioTableBody.querySelectorAll('.cb-project-featured').forEach(cb => {
+          cb.addEventListener('change', async () => {
+            const id = cb.getAttribute('data-id');
+            await updateRecord('portfolio_projects', id, { is_featured: cb.checked });
+            loadPortfolio();
+          });
+        });
+
+        portfolioTableBody.querySelectorAll('.btn-del-project').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (confirm('Delete project showcase?')) {
+              await deleteRecord('portfolio_projects', btn.getAttribute('data-id'));
+              loadPortfolio();
+            }
+          });
+        });
+
+        // Bind edit buttons
+        portfolioTableBody.querySelectorAll('.btn-edit-project').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const project = portfolioList.find(p => p.id === id);
+            if (project) openPortfolioModal(project);
+          });
+        });
+      };
+
+      // F. Packages Table
+      const packagesTableBody = document.getElementById('cms-packages-table-body');
+      let packagesList = [];
+      async function loadPackages() {
+        packagesList = await fetchSection('packages');
+        packagesList.sort((a,b) => a.display_order - b.display_order);
+
+        packagesTableBody.innerHTML = packagesList.map(p => `
+          <tr>
+            <td><strong>${p.name}</strong></td>
+            <td>${p.tagline}</td>
+            <td>$${p.price.toLocaleString()}</td>
+            <td>
+              <input type="checkbox" class="cb-package-rec" data-id="${p.id}" ${p.is_recommended ? 'checked' : ''} style="width: 18px; height: 18px; accent-color: var(--lc-plum);">
+            </td>
+            <td>
+              <button class="btn btn-secondary btn-sm btn-edit-package" data-id="${p.id}" style="cursor:pointer;">Edit</button>
+              <button class="btn btn-ghost btn-sm btn-del-package" data-id="${p.id}" style="color:var(--lc-blush); cursor:pointer;">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+
+        packagesTableBody.querySelectorAll('.cb-package-rec').forEach(cb => {
+          cb.addEventListener('change', async () => {
+            const id = cb.getAttribute('data-id');
+            await updateRecord('packages', id, { is_recommended: cb.checked });
+            loadPackages();
+          });
+        });
+
+        packagesTableBody.querySelectorAll('.btn-del-package').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (confirm('Delete package?')) {
+              await deleteRecord('packages', btn.getAttribute('data-id'));
+              loadPackages();
+            }
+          });
+        });
+
+        packagesTableBody.querySelectorAll('.btn-edit-package').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const pkg = packagesList.find(p => p.id === id);
+            if (pkg) openPackagesModal(pkg);
+          });
+        });
+      };
+
+      const packagesModal = document.getElementById('cms-packages-modal');
+      const closePackagesBtn = document.getElementById('close-packages-modal');
+      const btnAddPackage = document.getElementById('btn-add-package');
+
+      const openPackagesModal = (pkg = null) => {
+        memberModal.style.display = 'none';
+        portfolioModal.style.display = 'none';
+        servicesModal.style.display = 'none';
+        packagesModal.style.display = 'block';
+        
+        const title = document.getElementById('packages-modal-title');
+        if (pkg) {
+          title.innerText = 'Edit Package';
+          document.getElementById('package-id').value = pkg.id;
+          document.getElementById('package-name').value = pkg.name;
+          document.getElementById('package-slug').value = pkg.slug || '';
+          document.getElementById('package-tagline').value = pkg.tagline || '';
+          document.getElementById('package-price').value = pkg.price || 0;
+          document.getElementById('package-period').value = pkg.price_period || 'project';
+          document.getElementById('package-timeline').value = pkg.timeline || '';
+          document.getElementById('package-outcome').value = pkg.expected_outcome || '';
+          document.getElementById('package-order').value = pkg.display_order || 0;
+          document.getElementById('package-recommended').checked = pkg.is_recommended || false;
+        } else {
+          title.innerText = 'Add Package';
+          document.getElementById('form-package').reset();
+          document.getElementById('package-id').value = '';
+          document.getElementById('package-order').value = '0';
+        }
+        memberModalOverlay.classList.add('active');
+      };
+
+      if (btnAddPackage) btnAddPackage.addEventListener('click', () => openPackagesModal());
+      if (closePackagesBtn) {
+        closePackagesBtn.addEventListener('click', () => {
+          memberModalOverlay.classList.remove('active');
+          setTimeout(() => {
+            packagesModal.style.display = 'none';
+            memberModal.style.display = 'block';
+          }, 300);
+        });
+      }
+
+      document.getElementById('form-package').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('package-id').value;
+        const record = {
+          name: document.getElementById('package-name').value,
+          slug: document.getElementById('package-slug').value,
+          tagline: document.getElementById('package-tagline').value,
+          price: parseFloat(document.getElementById('package-price').value),
+          price_period: document.getElementById('package-period').value,
+          timeline: document.getElementById('package-timeline').value,
+          expected_outcome: document.getElementById('package-outcome').value,
+          display_order: parseInt(document.getElementById('package-order').value),
+          is_recommended: document.getElementById('package-recommended').checked,
+          is_active: true
+        };
+
+        if (id) {
+          await updateRecord('packages', id, record);
+        } else {
+          await insertRecord('packages', record);
+        }
+        
+        memberModalOverlay.classList.remove('active');
+        setTimeout(() => {
+          packagesModal.style.display = 'none';
+          memberModal.style.display = 'block';
+        }, 300);
+        loadPackages();
+      });
+
+      // G. Testimonials Table
+      const testimonialsTableBody = document.getElementById('cms-testimonials-table-body');
+      let testimonialsList = [];
+      async function loadTestimonials() {
+        testimonialsList = await fetchSection('testimonials');
+        testimonialsList.sort((a,b) => a.display_order - b.display_order);
+
+        testimonialsTableBody.innerHTML = testimonialsList.map(t => `
+          <tr>
+            <td><img src="${t.client_photo}" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;"></td>
+            <td><strong>${t.client_name}</strong></td>
+            <td>${t.company}</td>
+            <td>${t.rating}/5</td>
+            <td>
+              <input type="checkbox" class="cb-test-featured" data-id="${t.id}" ${t.is_featured ? 'checked' : ''} style="width: 18px; height: 18px; accent-color: var(--lc-plum);">
+            </td>
+            <td>
+              <button class="btn btn-secondary btn-sm btn-edit-test" data-id="${t.id}" style="cursor:pointer;">Edit</button>
+              <button class="btn btn-ghost btn-sm btn-del-test" data-id="${t.id}" style="color:var(--lc-blush); cursor:pointer;">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+
+        testimonialsTableBody.querySelectorAll('.cb-test-featured').forEach(cb => {
+          cb.addEventListener('change', async () => {
+            const id = cb.getAttribute('data-id');
+            await updateRecord('testimonials', id, { is_featured: cb.checked });
+            loadTestimonials();
+          });
+        });
+
+        testimonialsTableBody.querySelectorAll('.btn-del-test').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (confirm('Delete testimonial?')) {
+              await deleteRecord('testimonials', btn.getAttribute('data-id'));
+              loadTestimonials();
+            }
+          });
+        });
+
+        testimonialsTableBody.querySelectorAll('.btn-edit-test').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const test = testimonialsList.find(t => t.id === id);
+            if (test) openTestimonialsModal(test);
+          });
+        });
+      };
+
+      const testimonialsModal = document.getElementById('cms-testimonials-modal');
+      const closeTestimonialsBtn = document.getElementById('close-testimonials-modal');
+      const btnAddTestimonial = document.getElementById('btn-add-testimonial');
+
+      const openTestimonialsModal = (test = null) => {
+        memberModal.style.display = 'none';
+        portfolioModal.style.display = 'none';
+        servicesModal.style.display = 'none';
+        packagesModal.style.display = 'none';
+        testimonialsModal.style.display = 'block';
+        
+        const title = document.getElementById('testimonials-modal-title');
+        if (test) {
+          title.innerText = 'Edit Testimonial';
+          document.getElementById('testimonial-id').value = test.id;
+          document.getElementById('testimonial-name').value = test.client_name;
+          document.getElementById('testimonial-company').value = test.company || '';
+          document.getElementById('testimonial-role').value = test.role || '';
+          document.getElementById('testimonial-photo').value = test.client_photo || '';
+          document.getElementById('testimonial-content').value = test.content || '';
+          document.getElementById('testimonial-rating').value = test.rating || 5;
+          document.getElementById('testimonial-metric').value = test.result_metric || '';
+          document.getElementById('testimonial-label').value = test.result_label || '';
+          document.getElementById('testimonial-order').value = test.display_order || 0;
+          document.getElementById('testimonial-featured').checked = test.is_featured || false;
+        } else {
+          title.innerText = 'Add Testimonial';
+          document.getElementById('form-testimonial').reset();
+          document.getElementById('testimonial-id').value = '';
+          document.getElementById('testimonial-rating').value = '5';
+          document.getElementById('testimonial-order').value = '0';
+        }
+        memberModalOverlay.classList.add('active');
+      };
+
+      if (btnAddTestimonial) btnAddTestimonial.addEventListener('click', () => openTestimonialsModal());
+      if (closeTestimonialsBtn) {
+        closeTestimonialsBtn.addEventListener('click', () => {
+          memberModalOverlay.classList.remove('active');
+          setTimeout(() => {
+            testimonialsModal.style.display = 'none';
+            memberModal.style.display = 'block';
+          }, 300);
+        });
+      }
+
+      document.getElementById('form-testimonial').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('testimonial-id').value;
+        const record = {
+          client_name: document.getElementById('testimonial-name').value,
+          company: document.getElementById('testimonial-company').value,
+          role: document.getElementById('testimonial-role').value,
+          client_photo: document.getElementById('testimonial-photo').value,
+          content: document.getElementById('testimonial-content').value,
+          rating: parseInt(document.getElementById('testimonial-rating').value),
+          result_metric: document.getElementById('testimonial-metric').value,
+          result_label: document.getElementById('testimonial-label').value,
+          display_order: parseInt(document.getElementById('testimonial-order').value),
+          is_featured: document.getElementById('testimonial-featured').checked,
+          type: 'written',
+          is_published: true
+        };
+
+        if (id) {
+          await updateRecord('testimonials', id, record);
+        } else {
+          await insertRecord('testimonials', record);
+        }
+        
+        memberModalOverlay.classList.remove('active');
+        setTimeout(() => {
+          testimonialsModal.style.display = 'none';
+          memberModal.style.display = 'block';
+        }, 300);
+        loadTestimonials();
+      });
+
+      // Initial loads
+      loadSettings();
+      loadCeo();
+      loadTeam();
+      loadServices();
+      loadPortfolio();
+      loadPackages();
+      loadTestimonials();
+    });
+  </script>
+</body>
+</html>

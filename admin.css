@@ -1,0 +1,483 @@
+/* ═══════════════════════════════════════════════════════════════
+   LIGHTCRAFT MEDIA — Admin Panel Styles
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Admin Layout ──────────────────────────────────────── */
+.admin-layout {
+  min-height: 100vh;
+  background: var(--lc-surface-alt);
+}
+
+.admin-layout.sidebar-collapsed .admin-sidebar {
+  width: var(--sidebar-collapsed);
+}
+
+.admin-layout.sidebar-collapsed .admin-main {
+  margin-left: var(--sidebar-collapsed);
+}
+
+/* Sidebar */
+.admin-sidebar {
+  background: var(--lc-dark);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  z-index: var(--z-sticky);
+  transition: width var(--dur-base) var(--ease-out-expo);
+  overflow: hidden;
+}
+
+.admin-layout.sidebar-collapsed .admin-sidebar {
+  width: var(--sidebar-collapsed);
+}
+
+.admin-sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: var(--space-sm) 0.5rem;
+  margin-bottom: var(--space-lg);
+}
+
+.admin-sidebar-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--lc-surface);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.admin-sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  color: var(--lc-ink-light);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  transition: all var(--dur-fast) var(--ease-out-expo);
+  white-space: nowrap;
+}
+
+.admin-nav-link:hover {
+  background: rgba(255,255,255,0.06);
+  color: var(--lc-surface);
+}
+
+.admin-nav-link.active {
+  background: rgba(201,168,224,0.12);
+  color: var(--lc-lavender);
+}
+
+.admin-nav-link-icon {
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Main Content */
+.admin-main {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  transition: margin-left var(--dur-base) var(--ease-out-expo);
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Top Bar */
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--lc-surface);
+  border-bottom: 1px solid rgba(107,63,160,0.04);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+}
+
+.admin-topbar-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.admin-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.admin-notification-bell {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--dur-fast) var(--ease-out-expo);
+}
+
+.admin-notification-bell:hover { background: var(--lc-surface-alt); }
+
+.admin-notification-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background: var(--lc-sparkle);
+  border-radius: 50%;
+}
+
+/* Content Area */
+.admin-content {
+  padding: var(--space-lg);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: var(--z-modal);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal {
+  background: var(--lc-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: var(--shadow-xl);
+}
+
+/* KPI Cards */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.kpi-card {
+  background: var(--lc-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  border: 1px solid rgba(107,63,160,0.04);
+}
+
+.kpi-card-label {
+  font-size: var(--text-xs);
+  color: var(--lc-ink-muted);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kpi-card-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  color: var(--lc-plum);
+}
+
+.kpi-card-change {
+  font-size: var(--text-xs);
+  margin-top: 0.375rem;
+}
+
+.kpi-card-change.positive { color: #38a169; }
+.kpi-card-change.negative { color: #dc3545; }
+
+/* CRM Kanban */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-md);
+  align-items: start;
+}
+
+.kanban-column {
+  background: var(--lc-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm);
+  border: 1px solid rgba(107,63,160,0.04);
+}
+
+.kanban-column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.kanban-column-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.kanban-column-count {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  background: var(--lc-surface-alt);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  color: var(--lc-ink-muted);
+}
+
+.kanban-card {
+  padding: var(--space-sm);
+  margin-bottom: 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(107,63,160,0.04);
+  background: var(--lc-surface);
+  cursor: grab;
+  transition: all var(--dur-fast) var(--ease-out-expo);
+}
+
+.kanban-card:hover {
+  box-shadow: var(--shadow-sm);
+  border-color: rgba(107,63,160,0.1);
+}
+
+.kanban-card.dragging {
+  opacity: 0.5;
+  transform: rotate(2deg);
+}
+
+.kanban-card-name {
+  font-weight: 500;
+  font-size: var(--text-sm);
+  margin-bottom: 0.25rem;
+}
+
+.kanban-card-email {
+  font-size: var(--text-xs);
+  color: var(--lc-ink-muted);
+  margin-bottom: 0.5rem;
+}
+
+.kanban-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Activity Feed */
+.activity-feed {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.activity-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(107,63,160,0.04);
+  animation: fadeInUp 0.3s var(--ease-out-expo);
+}
+
+.activity-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lc-lavender);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.activity-text { font-size: var(--text-sm); }
+.activity-time { font-size: var(--text-xs); color: var(--lc-ink-muted); }
+
+/* Admin Table */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--lc-surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 0.875rem 1rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--lc-ink-muted);
+  background: var(--lc-surface-alt);
+  border-bottom: 1px solid rgba(107,63,160,0.04);
+}
+
+.admin-table td {
+  padding: 0.875rem 1rem;
+  font-size: var(--text-sm);
+  border-bottom: 1px solid rgba(107,63,160,0.02);
+}
+
+.admin-table tr:hover td { background: rgba(201,168,224,0.03); }
+
+/* Media Library Grid */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-sm);
+}
+
+.media-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid transparent;
+  transition: all var(--dur-fast) var(--ease-out-expo);
+  cursor: none;
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.media-item:hover { border-color: var(--lc-lavender); }
+
+.media-item.selected { border-color: var(--lc-plum); }
+
+.media-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-item-actions {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.5rem;
+  background: linear-gradient(transparent, rgba(26,16,37,0.8));
+  display: flex;
+  gap: 0.375rem;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out-expo);
+}
+
+.media-item:hover .media-item-actions { opacity: 1; }
+
+/* Upload Zone */
+.upload-zone {
+  border: 2px dashed rgba(107,63,160,0.15);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  text-align: center;
+  transition: all var(--dur-fast) var(--ease-out-expo);
+  cursor: none;
+}
+
+.upload-zone:hover,
+.upload-zone.dragover {
+  border-color: var(--lc-lavender);
+  background: rgba(201,168,224,0.04);
+}
+
+.upload-zone-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-sm);
+  opacity: 0.4;
+}
+
+/* Chart Container */
+.chart-container {
+  background: var(--lc-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  border: 1px solid rgba(107,63,160,0.04);
+}
+
+/* Login Page */
+.admin-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lc-dark);
+}
+
+.admin-login-card {
+  width: 400px;
+  max-width: 90%;
+  background: var(--lc-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--lc-glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-glass);
+  text-align: center;
+}
+
+.admin-login-logo {
+  height: 48px;
+  margin: 0 auto var(--space-lg);
+}
+
+.admin-login-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--lc-surface);
+  margin-bottom: 0.375rem;
+}
+
+.admin-login-subtitle {
+  font-size: var(--text-sm);
+  color: var(--lc-ink-light);
+  margin-bottom: var(--space-lg);
+}
+
+.admin-login-card .form-input {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--lc-surface);
+}
+
+.admin-login-card .form-input:focus {
+  border-color: var(--lc-lavender);
+  box-shadow: 0 0 0 3px rgba(201,168,224,0.15);
+}
+
+.admin-login-card .form-input::placeholder { color: var(--lc-ink-light); }
+
+.admin-login-card .form-label { color: var(--lc-ink-light); text-align: left; }
+
+@media (max-width: 900px) {
+  .admin-sidebar { display: none; }
+  .admin-main { margin-left: 0; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
